@@ -1,0 +1,65 @@
+[project]
+name = "Void Courier"
+umbara = "0.1.0"
+created = "0.1.0"
+
+[build]
+name = ""
+main_scene = ""
+scenes = []
+platform = "Windows"
+output = ""
+version = ""
+company = ""
+icon = ""
+
+[build.window]
+width = 1280
+height = 720
+fullscreen = false
+resizable = true
+splash = true
+
+[input_system]
+actions = ""
+
+[tags_and_layers]
+tags = []
+layers = [
+    "Default",
+    "TransparentFX",
+    "Ignore Raycast",
+    "",
+    "Water",
+    "UI",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+]
+
+[settings]
+graphics = "995e06d7856a4a00a6c1937579a29c56"
+physics = "dbc1f7b842524ebe988acbf65d754568"

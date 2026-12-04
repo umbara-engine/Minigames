@@ -1,0 +1,11 @@
+// A barrel roll: a short whoosh that swings past.
+Synth(
+    nodes: [
+        ("env", Envelope(attack: 0.02, decay: 0.28, sustain: 0, release: 0.05, trigger: "start")),
+        ("n", Noise(color: White)),
+        ("sw", Math("2600 * sin(pi * min(time / 0.32, 1)) + 500")),
+        ("rush", Filter(input: "n", mode: BandPass, cutoff: "sw", resonance: 0.6)),
+    ],
+    output: "rush * env * 0.55",
+    length: 0.4,
+)

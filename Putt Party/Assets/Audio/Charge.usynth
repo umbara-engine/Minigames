@@ -1,0 +1,11 @@
+// The putter drawn back: a soft tone that rises with `power` (0 to 1), played while the
+// shot is charged.
+Synth(
+    params: [(name: "power", value: 0, min: 0, max: 1, smooth: 0.03)],
+    nodes: [
+        ("tone", Osc(wave: Triangle, freq: "220 + 440 * power")),
+        ("shim", Osc(wave: Sine, freq: "440 + 880 * power")),
+        ("trem", Osc(wave: Sine, freq: "5 + 9 * power")),
+    ],
+    output: "(tone * 0.10 + shim * 0.05) * (0.8 + 0.2 * trem)",
+)

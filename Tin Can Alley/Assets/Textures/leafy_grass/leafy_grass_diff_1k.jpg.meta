@@ -1,0 +1,12 @@
+guid = "84d59381e6204b899f699f28898c407f"
+
+[texture]
+kind = "Color"
+max_size = 0
+filter = "Trilinear"
+wrap = "Repeat"
+anisotropy = 16
+mipmaps = true
+compression = "Normal"
+columns = 1
+rows = 1

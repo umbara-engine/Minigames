@@ -1,0 +1,11 @@
+// The ball leaving the course: a falling whistle over a puff of air.
+Synth(
+    nodes: [
+        ("env", Envelope(attack: 0.02, decay: 0.5, sustain: 0, release: 0.05, trigger: "start")),
+        ("fall", Osc(wave: Sine, freq: "300 + 900 * env * env")),
+        ("air", Noise(color: Pink)),
+        ("gust", Filter(input: "air", mode: BandPass, cutoff: "500 + 1500 * env", resonance: 0.4)),
+    ],
+    output: "(fall * 0.25 + gust * 0.6) * env",
+    length: 0.6,
+)

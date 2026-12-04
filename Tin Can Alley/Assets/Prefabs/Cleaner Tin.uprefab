@@ -1,0 +1,128 @@
+(
+  entities: [
+    (
+      id: (1),
+      name: "Cleaner Tin",
+      tag: "Can",
+      components: [
+        Transform((
+          position: (0.0, 0.0, 0.0),
+          rotation: (0.0, 0.0, 0.0, 1.0),
+          scale: (1.0, 1.0, 1.0),
+        )),
+        Scripts((
+          slots: [
+            (
+              enabled: true,
+              script: "0fdbeae713ff44afb83ea524a75f4c2d",
+              fields: [
+                (
+                  name: "clanks",
+                  value: List([
+                    Asset("da2b71e26c1642019cf62f6c028c7dfd"),
+                    Asset("e6138ea0499f41eb9179dca8b239a886"),
+                    Asset("0ce9efc77b014505adc030fe95e72faa"),
+                  ]),
+                ),
+                (
+                  name: "pitch",
+                  value: Number(1.25),
+                ),
+                (
+                  name: "points",
+                  value: Number(120.0),
+                ),
+              ],
+            ),
+          ],
+        )),
+        RigidBody((
+          enabled: true,
+          body_type: Dynamic,
+          mass: 0.11,
+          auto_center_of_mass: true,
+          center_of_mass: (0.0, 0.0, 0.0),
+          auto_inertia: true,
+          inertia: (1.0, 1.0, 1.0),
+          linear_damping: 0.02,
+          angular_damping: 0.25,
+          gravity_scale: 1.0,
+          interpolate: true,
+          continuous: false,
+          freeze_position_x: false,
+          freeze_position_y: false,
+          freeze_position_z: false,
+          freeze_rotation_x: false,
+          freeze_rotation_y: false,
+          freeze_rotation_z: false,
+        )),
+        Collider((
+          enabled: true,
+          shape: Cylinder,
+          fit_to_mesh: false,
+          center: (0.0, 0.065, 0.0),
+          size: (1.0, 1.0, 1.0),
+          radius: 0.044,
+          height: 0.13,
+          parts: 1,
+          faces: 32,
+          mesh_layers: 4294967295,
+          is_trigger: false,
+          material: "ad78d946cb6b42978fb1a94f387e34b1",
+        )),
+        AudioSource((
+          enabled: true,
+          clip: "",
+          volume: 1.0,
+          pitch: 1.0,
+          looping: false,
+          play_on_start: false,
+          mute: false,
+          streaming: false,
+          spatial: true,
+          min_distance: 5.0,
+          max_distance: 45.0,
+          bus: Effects,
+        )),
+        PrefabLink((
+          prefab: "e00f1b8884094f2896c070aab8ed850a",
+          source: (3017423130778298),
+          root: true,
+          overrides: [],
+        )),
+      ],
+    ),
+    (
+      id: (2),
+      name: "cleaner_tin_01",
+      parent: Some((1)),
+      components: [
+        Transform((
+          position: (0.0, 0.0, 0.0),
+          rotation: (0.0, 0.0, 0.0, 1.0),
+          scale: (1.0, 1.0, 1.0),
+        )),
+        MeshRenderer((
+          enabled: true,
+          mesh: "e00f1b8884094f2896c070aab8ed850a#m0",
+          material: "e00f1b8884094f2896c070aab8ed850a#mat0",
+          color: (
+            r: 1.0,
+            g: 1.0,
+            b: 1.0,
+          ),
+          texture: "",
+          cast_shadows: true,
+          receive_shadows: true,
+          receive_decals: true,
+        )),
+        PrefabLink((
+          prefab: "e00f1b8884094f2896c070aab8ed850a",
+          source: (6234433042140911),
+          root: false,
+          overrides: [],
+        )),
+      ],
+    ),
+  ],
+)

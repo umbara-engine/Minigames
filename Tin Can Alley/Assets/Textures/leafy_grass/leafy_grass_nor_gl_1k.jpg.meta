@@ -1,0 +1,12 @@
+guid = "2da90d86b80447ddbf401e47750d9c41"
+
+[texture]
+kind = "NormalMap"
+max_size = 0
+filter = "Trilinear"
+wrap = "Repeat"
+anisotropy = 8
+mipmaps = true
+compression = "Normal"
+columns = 1
+rows = 1

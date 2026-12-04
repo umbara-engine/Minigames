@@ -1,0 +1,17 @@
+// A little celebration: a rising major arpeggio on a bright square lead over a soft
+// triangle, ending on a held chord. `joy` (1 to 3) lifts it: a birdie, an eagle, an ace.
+Synth(
+    params: [(name: "joy", value: 1, min: 1, max: 3, smooth: 0)],
+    nodes: [
+        ("note", Math("523.25 * (1 + step(0.11, time) * 0.26 + step(0.22, time) * 0.24 + step(0.33, time) * 0.5) * (1 + (joy - 1) * 0.1225)")),
+        ("env", Envelope(attack: 0.004, decay: 0.08, sustain: 0.55, release: 0.35, gate: "1 - step(0.95, time)")),
+        ("lead", Osc(wave: Square, freq: "note", width: 0.35)),
+        ("soft", Filter(input: "lead", mode: LowPass, cutoff: 3200, resonance: 0.15)),
+        ("bass", Osc(wave: Triangle, freq: "note * 0.5")),
+        ("fifth", Osc(wave: Triangle, freq: "note * 0.75")),
+        ("chord", Math("step(0.33, time) * (bass + fifth) * 0.5")),
+        ("wobble", Osc(wave: Sine, freq: 6)),
+    ],
+    output: "(soft * 0.22 * (1 + wobble * 0.08) + chord * 0.3 + bass * 0.12) * env",
+    length: 1.4,
+)

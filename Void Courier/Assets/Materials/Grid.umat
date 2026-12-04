@@ -1,0 +1,15 @@
+(
+    shader: "3dc19094f7a349758fdadd6d65a36f88",
+    surface: Additive,
+    cutoff: 0.5,
+    double_sided: false,
+    tiling: (1, 1),
+    offset: (0, 0),
+    properties: {
+        "color": Color((0.9, 0.08, 0.85, 1.0)),
+        "cell": Float(8.0),
+        "width": Float(1.0),
+        "fade": Float(170.0),
+        "major": Float(4.0),
+    },
+)

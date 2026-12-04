@@ -1,0 +1,13 @@
+// A ball leaving the hand: a short rush of air, rising then falling, brighter when it's
+// thrown hard (played with a higher pitch).
+Synth(
+    nodes: [
+        ("swell", Envelope(attack: 0.09, decay: 0.22, sustain: 0.0, release: 0.05, trigger: "start")),
+        ("air", Noise(color: Pink)),
+        ("rush", Filter(input: "air", mode: BandPass, cutoff: "500 + swell * 1700", resonance: 0.35)),
+        ("body", Filter(input: "air", mode: LowPass, cutoff: 380, resonance: 0.0)),
+    ],
+    output: "(rush * 1.6 + body * 0.5) * swell * swell",
+    length: 0.42,
+    seed: 3,
+)

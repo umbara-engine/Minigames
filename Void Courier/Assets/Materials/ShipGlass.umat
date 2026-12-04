@@ -1,0 +1,15 @@
+(
+    shader: "builtin:standard",
+    surface: Opaque,
+    cutoff: 0.5,
+    double_sided: false,
+    tiling: (1, 1),
+    offset: (0, 0),
+    properties: {
+        "base_color": Color((0.02, 0.05, 0.08, 1.0)),
+        "metallic": Float(0.0),
+        "smoothness": Float(0.95),
+        "emission": Color((0.3, 0.95, 1.0, 1.0)),
+        "emission_intensity": Float(3.0),
+    },
+)

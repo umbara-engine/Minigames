@@ -1,0 +1,13 @@
+// Boost kicking in: air rushing up through a band, a rising tone under it.
+Synth(
+    nodes: [
+        ("env", Envelope(attack: 0.05, decay: 0.55, sustain: 0, release: 0.1, trigger: "start")),
+        ("n", Noise(color: Pink)),
+        ("sweep", Math("400 + 3800 * min(time / 0.5, 1)")),
+        ("rush", Filter(input: "n", mode: BandPass, cutoff: "sweep", resonance: 0.55)),
+        ("tone", Osc(wave: Saw, freq: "110 + 220 * min(time / 0.4, 1)")),
+        ("soft", Filter(input: "tone", mode: LowPass, cutoff: "sweep * 0.5", resonance: 0.3)),
+    ],
+    output: "(rush * 0.9 + soft * 0.18) * env",
+    length: 0.75,
+)

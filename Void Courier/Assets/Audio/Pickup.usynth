@@ -1,0 +1,13 @@
+// An energy cell: two quick notes up a fifth, a sparkle on top. `pitch` climbs with the combo.
+Synth(
+    params: [(name: "pitch", value: 1, min: 0.25, max: 4, smooth: 0)],
+    nodes: [
+        ("env", Envelope(attack: 0.002, decay: 0.22, sustain: 0, release: 0.02, trigger: "start")),
+        ("note", Math("pitch * lerp(880, 1318.5, step(0.05, time))")),
+        ("tone", Osc(wave: Square, freq: "note", width: 0.25)),
+        ("shine", Osc(wave: Sine, freq: "note * 2")),
+        ("soft", Filter(input: "tone", mode: LowPass, cutoff: "note * 4", resonance: 0.2)),
+    ],
+    output: "(soft * 0.22 + shine * 0.12) * env",
+    length: 0.28,
+)

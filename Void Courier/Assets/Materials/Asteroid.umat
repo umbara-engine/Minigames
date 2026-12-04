@@ -1,0 +1,14 @@
+(
+    shader: "523f1db9af7343c0af8e6199bfaafa04",
+    surface: Opaque,
+    cutoff: 0.5,
+    double_sided: false,
+    tiling: (1, 1),
+    offset: (0, 0),
+    properties: {
+        "base": Color((0.055, 0.05, 0.075, 1.0)),
+        "smoothness": Float(0.3),
+        "rim": Color((3.0, 0.3, 2.2, 1.0)),
+        "rim_power": Float(2.4),
+    },
+)

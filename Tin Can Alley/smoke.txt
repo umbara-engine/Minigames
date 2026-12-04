@@ -1,0 +1,7 @@
+# umbara-cli smoke .: the game checked, then a ball thrown at the first round's stack.
+check
+run Main --seconds 6 --input "mouse0@1.0;pointer=640,330@3;mouse0@3.4-3.9"
+expect round 1: Warm-Up, 6 tins, 3 balls
+expect throw: power 0.50
+expect down: Tin Can +100
+never warning:

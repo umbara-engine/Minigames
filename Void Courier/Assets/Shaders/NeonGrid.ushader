@@ -1,0 +1,35 @@
+// The hyperlane under the ship: glowing grid lines on nothing, added to what's behind them,
+// fading out with distance so the far edge melts into the sky.
+shader "VoidCourier/NeonGrid" {
+    lighting: unlit,
+    surface: additive,
+}
+
+properties {
+    color: Color(hdr) = (1.6, 0.15, 1.4, 1),
+    /// Meters between lines.
+    cell: Float = 8.0,
+    /// Line width, in pixels.
+    width: Range(0.2, 4) = 1.2,
+    /// Meters over which the grid fades away.
+    fade: Float = 180.0,
+    /// A brighter line every this many cells.
+    major: Float = 4.0,
+}
+
+fn surface(in: SurfaceInput) -> Surface {
+    var s = default_surface();
+    let p = in.world.xz / props.cell;
+    let w = max(fwidth(p), vec2<f32>(0.0001, 0.0001));
+    let g = abs(fract(p - 0.5) - 0.5) / (w * props.width);
+    let line = 1.0 - min(min(g.x, g.y), 1.0);
+    let q = p / props.major;
+    let wq = max(fwidth(q), vec2<f32>(0.0001, 0.0001));
+    let gq = abs(fract(q - 0.5) - 0.5) / (wq * props.width * 1.6);
+    let major_line = 1.0 - min(min(gq.x, gq.y), 1.0);
+    let fade = exp(-in.depth / props.fade);
+    s.albedo = vec3<f32>(0.0, 0.0, 0.0);
+    s.emission = props.color.rgb * (line * 0.55 + major_line * 1.2) * fade;
+    s.alpha = 1.0;
+    return s;
+}

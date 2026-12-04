@@ -1,0 +1,59 @@
+(
+    tonemapping: (
+        enabled: true,
+        mode: Aces,
+    ),
+    exposure: (
+        enabled: true,
+        mode: Fixed,
+        compensation: 0.2,
+        min_ev: -4.0,
+        max_ev: 4.0,
+        adaptation_speed: 2.0,
+    ),
+    bloom: (
+        enabled: true,
+        intensity: 0.85,
+        threshold: 0.95,
+        scatter: 0.74,
+        tint: (
+            r: 1.0,
+            g: 0.95,
+            b: 1.0,
+        ),
+    ),
+    color_adjustments: (
+        enabled: true,
+        temperature: -0.05,
+        tint: 0.05,
+        contrast: 0.18,
+        saturation: 0.22,
+        shadows_tint: (
+            r: 0.9,
+            g: 0.92,
+            b: 1.12,
+        ),
+        highlights_tint: (
+            r: 1.0,
+            g: 1.0,
+            b: 1.0,
+        ),
+    ),
+    vignette: (
+        enabled: true,
+        intensity: 0.38,
+        smoothness: 0.45,
+        color: (
+            r: 0.0,
+            g: 0.0,
+            b: 0.0,
+        ),
+        rounded: false,
+    ),
+    chromatic_aberration: (
+        enabled: true,
+        intensity: 0.08,
+    ),
+    custom: [],
+    turned_off: [],
+)

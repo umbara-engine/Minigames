@@ -1,0 +1,14 @@
+// The ship breaking up: a deep boom, a long rumble of debris and a crackle that fades.
+Synth(
+    nodes: [
+        ("boom", Math("sin(2 * pi * (40 * time + 8 * (1 - exp(-time * 12)))) * exp(-time * 3.5)")),
+        ("n", Noise(color: Brown)),
+        ("roar", Filter(input: "n", mode: LowPass, cutoff: "200 + 2400 * exp(-time * 3)", resonance: 0.2)),
+        ("w", Noise(color: White)),
+        ("crackle", Filter(input: "w", mode: HighPass, cutoff: 2500)),
+        ("pops", Osc(wave: Square, freq: 23, width: 0.1)),
+        ("renv", Math("exp(-time * 1.4)")),
+    ],
+    output: "tanh(boom * 1.4 + roar * renv * 3 + crackle * max(pops, 0) * exp(-time * 2.5) * 0.25) * 0.8",
+    length: 2.6,
+)

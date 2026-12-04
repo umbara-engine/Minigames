@@ -1,0 +1,65 @@
+[project]
+name = "Putt Party"
+umbara = "0.1.0"
+created = "0.1.0"
+
+[build]
+name = "Putt Party"
+main_scene = ""
+scenes = []
+platform = "Windows"
+output = ""
+version = ""
+company = ""
+icon = ""
+
+[build.window]
+width = 1280
+height = 720
+fullscreen = false
+resizable = true
+splash = true
+
+[input_system]
+actions = ""
+
+[tags_and_layers]
+tags = ["Ball", "Course"]
+layers = [
+    "Default",
+    "TransparentFX",
+    "Ignore Raycast",
+    "",
+    "Water",
+    "UI",
+    "",
+    "",
+    "Ball",
+    "Floor",
+    "Sails",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+]
+
+[settings]
+graphics = "ce93493e34154119ac9b118efad23410"
+physics = "4d71e185607b416a801c656931ccbc68"

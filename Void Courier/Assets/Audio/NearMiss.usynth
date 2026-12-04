@@ -1,0 +1,13 @@
+// A rock flashing past: a falling whistle (a little doppler) and a breath of air.
+Synth(
+    params: [(name: "pitch", value: 1, min: 0.25, max: 4, smooth: 0)],
+    nodes: [
+        ("env", Envelope(attack: 0.01, decay: 0.3, sustain: 0, release: 0.05, trigger: "start")),
+        ("f", Math("pitch * (1500 * exp(-time * 4) + 300)")),
+        ("tone", Osc(wave: Triangle, freq: "f")),
+        ("n", Noise(color: Pink)),
+        ("air", Filter(input: "n", mode: BandPass, cutoff: "f * 1.5", resonance: 0.5)),
+    ],
+    output: "(tone * 0.12 + air * 0.5) * env",
+    length: 0.4,
+)

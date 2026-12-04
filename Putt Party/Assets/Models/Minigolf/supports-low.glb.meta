@@ -1,0 +1,13 @@
+guid = "6206479e842146c198c5f6507adbd3ce"
+
+[model]
+scale = 1.0
+normals = "Import"
+materials = true
+forward = "NegZ"
+hidden = []
+clips = []
+bake_scale = false
+
+[model.remap]
+colormap = "b4e124e28c4345df97ffd155021c4206"

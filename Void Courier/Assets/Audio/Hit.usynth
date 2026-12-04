@@ -1,0 +1,13 @@
+// The shield taking a rock: a crunch of noise and a thump falling away.
+Synth(
+    nodes: [
+        ("env", Envelope(attack: 0.001, decay: 0.35, sustain: 0, release: 0.05, trigger: "start")),
+        ("thump", Math("sin(2 * pi * (60 * time + 6 * (1 - exp(-time * 25)))) * exp(-time * 10)")),
+        ("n", Noise(color: White)),
+        ("crunch", Filter(input: "n", mode: BandPass, cutoff: "600 + 3000 * env", resonance: 0.3)),
+        ("zap", Osc(wave: Square, freq: "880 * exp(-time * 6)", width: 0.4)),
+        ("dirt", Shape(input: "crunch * 1.5 + zap * 0.3", kind: Tanh, drive: 2.5)),
+    ],
+    output: "thump * 0.8 + dirt * env * 0.35",
+    length: 0.6,
+)

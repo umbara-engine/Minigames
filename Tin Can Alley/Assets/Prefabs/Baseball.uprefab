@@ -1,0 +1,173 @@
+(
+  entities: [
+    (
+      id: (1),
+      name: "Baseball",
+      components: [
+        Transform((
+          position: (0.0, 0.0, 0.0),
+          rotation: (0.0, 0.0, 0.0, 1.0),
+          scale: (1.0, 1.0, 1.0),
+        )),
+        Scripts((
+          slots: [
+            (
+              enabled: true,
+              script: "d02771cd21f0430c880d444248eec2bc",
+              fields: [
+                (
+                  name: "wood_hits",
+                  value: List([
+                    Asset("27919fb71634447eb909dd41b72a1a97"),
+                    Asset("bbe234238bf44f4cb1cfee3c0188ca1d"),
+                    Asset("2c68b5e07d694735ae29a04b5ad8d26f"),
+                  ]),
+                ),
+                (
+                  name: "grass_hits",
+                  value: List([
+                    Asset("0c48f3c33eb2494ca69e02ba06c93622"),
+                    Asset("47cabea2cd3f49edb61185f4c5d0fc39"),
+                  ]),
+                ),
+              ],
+            ),
+          ],
+        )),
+        RigidBody((
+          enabled: true,
+          body_type: Dynamic,
+          mass: 0.3,
+          auto_center_of_mass: true,
+          center_of_mass: (0.0, 0.0, 0.0),
+          auto_inertia: true,
+          inertia: (1.0, 1.0, 1.0),
+          linear_damping: 0.03,
+          angular_damping: 0.4,
+          gravity_scale: 1.0,
+          interpolate: true,
+          continuous: true,
+          freeze_position_x: false,
+          freeze_position_y: false,
+          freeze_position_z: false,
+          freeze_rotation_x: false,
+          freeze_rotation_y: false,
+          freeze_rotation_z: false,
+        )),
+        Collider((
+          enabled: true,
+          shape: Sphere,
+          fit_to_mesh: false,
+          center: (0.0, 0.0, 0.0),
+          size: (1.0, 1.0, 1.0),
+          radius: 0.0375,
+          height: 2.0,
+          parts: 1,
+          faces: 32,
+          mesh_layers: 4294967295,
+          is_trigger: false,
+          material: "7c5f4e942a764deda084e10259704f55",
+        )),
+        AudioSource((
+          enabled: true,
+          clip: "",
+          volume: 1.0,
+          pitch: 1.0,
+          looping: false,
+          play_on_start: false,
+          mute: false,
+          streaming: false,
+          spatial: true,
+          min_distance: 4.0,
+          max_distance: 40.0,
+          bus: Effects,
+        )),
+        TrailRenderer((
+          enabled: true,
+          time: 0.18,
+          min_vertex_distance: 0.05,
+          width: 0.035,
+          width_curve: (
+            keys: [
+              (
+                time: 0.0,
+                value: 1.0,
+              ),
+              (
+                time: 1.0,
+                value: 0.0,
+              ),
+            ],
+            smooth: false,
+          ),
+          color: (
+            keys: [
+              (
+                time: 0.0,
+                color: (
+                  r: 1.0,
+                  g: 0.97,
+                  b: 0.9,
+                ),
+                opacity: 0.22,
+              ),
+              (
+                time: 1.0,
+                color: (
+                  r: 1.0,
+                  g: 0.97,
+                  b: 0.9,
+                ),
+                opacity: 0.0,
+              ),
+            ],
+          ),
+          intensity: 1.0,
+          material: "",
+          emitting: true,
+          texture_mode: Stretch,
+          cast_shadows: false,
+          alignment: View,
+        )),
+        PrefabLink((
+          prefab: "7591e9f391de414cbb27aae13aaf5999",
+          source: (1787847760110794),
+          root: true,
+          overrides: [],
+        )),
+      ],
+    ),
+    (
+      id: (2),
+      name: "baseball_01",
+      parent: Some((1)),
+      components: [
+        Transform((
+          position: (0.0, 0.0, 0.0),
+          rotation: (0.0, 0.0, 0.0, 1.0),
+          scale: (1.0, 1.0, 1.0),
+        )),
+        MeshRenderer((
+          enabled: true,
+          mesh: "7591e9f391de414cbb27aae13aaf5999#m0",
+          material: "7591e9f391de414cbb27aae13aaf5999#mat0",
+          color: (
+            r: 1.0,
+            g: 1.0,
+            b: 1.0,
+          ),
+          texture: "",
+          cast_shadows: true,
+          receive_shadows: true,
+          receive_decals: true,
+        )),
+        PrefabLink((
+          prefab: "7591e9f391de414cbb27aae13aaf5999",
+          source: (1811405284076219),
+          root: false,
+          overrides: [],
+        )),
+      ],
+    ),
+  ],
+)

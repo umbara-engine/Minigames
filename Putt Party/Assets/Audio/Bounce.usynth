@@ -1,0 +1,12 @@
+// The ball knocking against a wall: a short hollow tick; `power` (0 to 1) for how hard.
+Synth(
+    params: [(name: "power", value: 0.5, min: 0, max: 1, smooth: 0)],
+    nodes: [
+        ("hit", Envelope(attack: 0.001, decay: 0.05, sustain: 0, release: 0.01, trigger: "start")),
+        ("tone", Osc(wave: Triangle, freq: "760 + 200 * hit")),
+        ("air", Noise(color: Pink)),
+        ("wood", Filter(input: "air", mode: BandPass, cutoff: 1400, resonance: 0.5)),
+    ],
+    output: "(tone * 0.35 + wood * 0.8) * hit * (0.2 + 0.8 * power)",
+    length: 0.1,
+)

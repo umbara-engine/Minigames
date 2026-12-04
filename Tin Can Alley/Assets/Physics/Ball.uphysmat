@@ -1,0 +1,6 @@
+(
+    friction: 0.6,
+    bounciness: 0.35,
+    friction_combine: Average,
+    bounce_combine: Average,
+)

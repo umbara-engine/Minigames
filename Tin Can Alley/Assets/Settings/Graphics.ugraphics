@@ -1,0 +1,16 @@
+(
+    render_scale: 1.0,
+    upscaler: Bilinear,
+    dittosr_sharpness: 0.6,
+    shadows: High,
+    shadow_distance: 40.0,
+    shadow_cascades: 3,
+    cascade_split: 0.7,
+    shadow_filtering: PerLight,
+    shadow_softness: 1.0,
+    reflection_probes: true,
+    occlusion_culling: true,
+    order_independent_transparency: false,
+    vsync: false,
+    post_profile: "5a4ca9ad510340638a4dc1aeb8f6f19e",
+)

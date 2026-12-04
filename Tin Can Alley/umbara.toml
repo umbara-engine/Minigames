@@ -1,0 +1,65 @@
+[project]
+name = "Tin Can Alley"
+umbara = "0.1.0"
+created = "0.1.0"
+
+[build]
+name = ""
+main_scene = ""
+scenes = []
+platform = "Web"
+output = ""
+version = ""
+company = ""
+icon = ""
+
+[build.window]
+width = 1280
+height = 720
+fullscreen = true
+resizable = false
+splash = true
+
+[input_system]
+actions = ""
+
+[tags_and_layers]
+tags = []
+layers = [
+    "Default",
+    "TransparentFX",
+    "Ignore Raycast",
+    "",
+    "Water",
+    "UI",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+]
+
+[settings]
+graphics = "bd2b8d3c803f46718eca50e0dac74e0f"
+physics = "70828184b54642a99290c3802d92a1ed"

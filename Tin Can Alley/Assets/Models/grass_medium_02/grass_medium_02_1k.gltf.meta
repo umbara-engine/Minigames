@@ -1,0 +1,13 @@
+guid = "5ee3e5b8af5b42bf8c91c76cb3ae453c"
+
+[model]
+scale = 1.0
+normals = "Import"
+materials = true
+forward = "NegZ"
+hidden = []
+clips = []
+bake_scale = false
+
+[model.remap]
+grass_medium_02 = "04262e686c8d42599c8e376a0dc2fa19"

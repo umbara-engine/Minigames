@@ -1,0 +1,10 @@
+// A soft round interface pop; `pitch` (0.5 to 2) for which.
+Synth(
+    params: [(name: "pitch", value: 1, min: 0.5, max: 2, smooth: 0)],
+    nodes: [
+        ("env", Envelope(attack: 0.001, decay: 0.07, sustain: 0, release: 0.01, trigger: "start")),
+        ("tone", Osc(wave: Sine, freq: "pitch * (700 + 900 * env)")),
+    ],
+    output: "tone * env * 0.35",
+    length: 0.09,
+)

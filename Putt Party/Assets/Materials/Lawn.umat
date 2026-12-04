@@ -1,0 +1,13 @@
+(
+    shader: "builtin:toon",
+    tiling: (24.0, 24.0),
+    properties: {
+        "base_map": Texture("8cd06683f3b74ad7b55750ea99a43bde"),
+        "base_color": Color((1.0, 1.0, 1.0, 1.0)),
+        "bands": Float(2.0),
+        "softness": Float(0.2),
+        "shadow_color": Color((0.55, 0.7, 0.95, 1.0)),
+        "specular": Float(0.0),
+        "rim": Float(0.0),
+    },
+)

@@ -1,0 +1,13 @@
+guid = "6df8b4416cf14aa8b9401f04b73c3483"
+
+[model]
+scale = 1.0
+normals = "Import"
+materials = true
+forward = "NegZ"
+hidden = []
+clips = []
+bake_scale = false
+
+[model.remap]
+shrub_02 = "84de83ed3c3245119db2c4d0936f1442"

@@ -1,0 +1,6 @@
+(
+    friction: 0.8,
+    bounciness: 0.05,
+    friction_combine: Maximum,
+    bounce_combine: Minimum,
+)

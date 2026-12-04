@@ -1,0 +1,42 @@
+// The run's music, made as it plays: a synthwave loop at 128 BPM in A minor (Am, F, G, Em,
+// a bar each). An off-beat octave bass and a soft pad always; `drive` (0 to 1) brings in the
+// kick, the hats and a plucked arpeggio, so the title stays calm and the run pushes.
+Synth(
+    params: [
+        (name: "drive", value: 0, min: 0, max: 1, smooth: 0.6),
+    ],
+    nodes: [
+        // A sixteenth is 60 / 128 / 4 seconds; a bar is 16 of them.
+        ("s16", Math("floor(time / 0.1171875)")),
+        ("ph16", Math("time - s16 * 0.1171875")),
+        ("bar", Math("floor(time / 1.875) % 4")),
+        ("root", Math("0 - 4 * (step(0.5, bar) - step(1.5, bar)) - 2 * (step(1.5, bar) - step(2.5, bar)) - 5 * step(2.5, bar)")),
+        ("third", Math("3 + step(0.5, bar) * (1 - step(1.5, bar)) + step(1.5, bar) * (1 - step(2.5, bar))")),
+        // Bass: the root, up an octave on every other sixteenth.
+        ("bf", Math("55 * 2 ^ (root / 12) * (1 + (s16 % 2))")),
+        ("bosc", Osc(wave: Saw, freq: "bf")),
+        ("benv", Math("exp(-ph16 * 22)")),
+        ("bass", Filter(input: "bosc", mode: LowPass, cutoff: "180 + benv * 900", resonance: 0.45)),
+        // Pad: root, third and fifth, detuned, slow.
+        ("p1", Osc(wave: Saw, freq: "220 * 2 ^ (root / 12) * 1.003")),
+        ("p2", Osc(wave: Saw, freq: "220 * 2 ^ ((root + third) / 12) * 0.997")),
+        ("p3", Osc(wave: Saw, freq: "220 * 2 ^ ((root + 7) / 12)")),
+        ("swell", Osc(wave: Sine, freq: 0.133)),
+        ("pad", Filter(input: "p1 + p2 + p3", mode: LowPass, cutoff: "600 + swell * 250 + drive * 500", resonance: 0.2)),
+        // Arpeggio: root, third, fifth, octave over the sixteenths.
+        ("ai", Math("s16 % 4")),
+        ("asemi", Math("root + 12 + third * (step(0.5, ai) - step(1.5, ai)) + 7 * (step(1.5, ai) - step(2.5, ai)) + 12 * step(2.5, ai)")),
+        ("aosc", Osc(wave: Square, freq: "220 * 2 ^ (asemi / 12)", width: 0.35)),
+        ("aenv", Math("exp(-ph16 * 30)")),
+        ("arp", Filter(input: "aosc", mode: LowPass, cutoff: "1400 + aenv * 2600", resonance: 0.3)),
+        // Kick on the beat: a sine falling from 350 Hz to 48.
+        ("ph4", Math("time % 0.46875")),
+        ("kick", Math("sin(2 * pi * (48 * ph4 + 10 * (1 - exp(-ph4 * 30)))) * exp(-ph4 * 9)")),
+        // Hats on the off-beats.
+        ("ph8", Math("(time + 0.234375) % 0.46875")),
+        ("hn", Noise(color: White)),
+        ("hat", Filter(input: "hn", mode: HighPass, cutoff: 7000, resonance: 0.1)),
+        ("henv", Math("exp(-ph8 * 45)")),
+    ],
+    output: "tanh((bass * 0.42 + pad * 0.07 + drive * (kick * 0.55 + hat * henv * 0.22 + arp * aenv * 0.09)) * 1.1) * 0.6",
+)

@@ -1,0 +1,39 @@
+// Dark, faceted rock or hull lit from its edges: the facets that turn away from the eye glow
+// in the rim colour (strong contrast against a black sky), plus a flash a script can set on
+// one renderer (`renderer:set_color("flash", …)`) when it's hit.
+shader "VoidCourier/NeonRim" {
+    lighting: lit,
+    surface: opaque,
+}
+
+properties {
+    /// The surface's own colour, kept dark.
+    base: Color = (0.06, 0.055, 0.08, 1),
+    smoothness: Range(0, 1) = 0.35,
+    metallic: Range(0, 1) = 0.0,
+    /// The glow along the silhouette.
+    rim: Color(hdr) = (3.0, 0.35, 2.2, 1),
+    /// Higher: a thinner rim.
+    rim_power: Range(0.5, 8) = 2.6,
+    /// A soft glow over the whole surface (energy cores, hit flashes).
+    flash: Color(hdr) = (0, 0, 0, 1),
+    /// Bright lines across the surface in its own space (0: none).
+    bands: Range(0, 8) = 0,
+    band_color: Color(hdr) = (0.2, 2.0, 3.0, 1),
+}
+
+fn surface(in: SurfaceInput) -> Surface {
+    var s = default_surface();
+    s.albedo = props.base.rgb;
+    s.smoothness = props.smoothness;
+    s.metallic = props.metallic;
+    let facing = clamp(dot(normalize(in.normal), normalize(in.view_dir)), 0.0, 1.0);
+    let rim = pow(1.0 - facing, props.rim_power);
+    var glow = props.rim.rgb * rim + props.flash.rgb;
+    if (props.bands > 0.0) {
+        let b = abs(fract(in.local.y * props.bands + in.time * 0.6) - 0.5);
+        glow += props.band_color.rgb * smoothstep(0.06, 0.0, b);
+    }
+    s.emission = glow;
+    return s;
+}

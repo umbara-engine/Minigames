@@ -1,0 +1,19 @@
+// The ship's drive, looping under the run: two detuned saws and a rumble of noise through a
+// filter that opens with the speed; `boost` (0 to 1) pushes it up an octave-ish and hisses.
+Synth(
+    params: [
+        (name: "speed", value: 0.3, min: 0, max: 1, smooth: 0.4),
+        (name: "boost", value: 0, min: 0, max: 1, smooth: 0.15),
+    ],
+    nodes: [
+        ("f", Math("48 + speed * 30 + boost * 34")),
+        ("a", Osc(wave: Saw, freq: "f")),
+        ("b", Osc(wave: Saw, freq: "f * 1.507")),
+        ("sub", Osc(wave: Sine, freq: "f * 0.5")),
+        ("wob", Osc(wave: Sine, freq: "5 + speed * 4")),
+        ("body", Filter(input: "a + b * 0.6", mode: LowPass, cutoff: "220 + speed * 500 + boost * 1400 + wob * 40", resonance: 0.35)),
+        ("air", Noise(color: Pink)),
+        ("hiss", Filter(input: "air", mode: BandPass, cutoff: "900 + speed * 1200 + boost * 2600", resonance: 0.4)),
+    ],
+    output: "(body * 0.32 + sub * 0.25 + hiss * (0.05 + boost * 0.35)) * (0.55 + speed * 0.45)",
+)

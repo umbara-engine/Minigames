@@ -1,0 +1,19 @@
+// The garden in the late afternoon: a soft breeze that comes and goes, and now and then a
+// bird or two somewhere behind the fence. Loops forever (no length).
+Synth(
+    nodes: [
+        // The breeze: pink noise, dull, swelling slowly.
+        ("hiss", Noise(color: Pink)),
+        ("wind", Filter(input: "hiss", mode: LowPass, cutoff: "260 + 160 * (0.5 + 0.5 * sin(time * 0.21))", resonance: 0.1)),
+        ("leaves", Filter(input: "hiss", mode: BandPass, cutoff: 2600, resonance: 0.1)),
+        ("gust", Math("0.55 + 0.45 * sin(time * 0.13) * sin(time * 0.31 + 1.0)")),
+        // A small bird: quick chirps in bursts.
+        ("chirps1", Envelope(attack: 0.006, decay: 0.05, sustain: 0.6, release: 0.04, gate: "(sin(time * 0.53) * sin(time * 1.7 + 0.4) > 0.72) * (sin(time * 41) > 0.1)")),
+        ("bird1", Osc(wave: Sine, freq: "3900 + 900 * sin(time * 63) + 500 * sin(time * 9)")),
+        // Another, farther off and lower, two-note.
+        ("chirps2", Envelope(attack: 0.02, decay: 0.1, sustain: 0.7, release: 0.08, gate: "(sin(time * 0.29 + 2.0) * sin(time * 1.1) > 0.8) * (sin(time * 12) > 0.0)")),
+        ("bird2", Osc(wave: Sine, freq: "2300 + 350 * step(0, sin(time * 6))")),
+    ],
+    output: "wind * gust * 0.9 + leaves * gust * gust * 0.05 + bird1 * chirps1 * 0.035 + bird2 * chirps2 * 0.022",
+    seed: 11,
+)

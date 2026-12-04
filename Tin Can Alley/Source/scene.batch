@@ -1,0 +1,119 @@
+# Made by Source/build_scene.py: the scene, line by line (umbara-cli batch).
+place 'Models/can_rusted/can_rusted_1k.gltf' --name 'Tin Can' --at 0,0,0 --component 'RigidBody((mass: 0.16, angular_damping: 0.25, linear_damping: 0.02, interpolate: true))' --component 'Collider((shape: Cylinder, fit_to_mesh: false, center: (0, 0.0755, 0), radius: 0.0625, height: 0.151, material: "path:Physics/Can.uphysmat"))' --component 'AudioSource((play_on_start: false, spatial: true, min_distance: 5, max_distance: 45, volume: 1))' --component 'Scripts((slots: [(script: "path:Scripts/Can.luau", enabled: true, fields: [(name: "clanks", value: List([Asset("path:Audio/Kenney/metalPot1.ogg"), Asset("path:Audio/Kenney/metalPot2.ogg"), Asset("path:Audio/Kenney/metalPot3.ogg")])), (name: "pitch", value: Number(1)), (name: "points", value: Number(100))])]))'
+set 'Tin Can' --tag 'Can'
+prefab 'Tin Can' --path 'Prefabs/Tin Can.uprefab'
+set 'Tin Can' --delete
+place 'Models/cleaner_tin_01/cleaner_tin_01_1k.gltf' --name 'Cleaner Tin' --at 0,0,0 --component 'RigidBody((mass: 0.11, angular_damping: 0.25, linear_damping: 0.02, interpolate: true))' --component 'Collider((shape: Cylinder, fit_to_mesh: false, center: (0, 0.065, 0), radius: 0.044, height: 0.13, material: "path:Physics/Can.uphysmat"))' --component 'AudioSource((play_on_start: false, spatial: true, min_distance: 5, max_distance: 45, volume: 1))' --component 'Scripts((slots: [(script: "path:Scripts/Can.luau", enabled: true, fields: [(name: "clanks", value: List([Asset("path:Audio/Kenney/metalPot1.ogg"), Asset("path:Audio/Kenney/metalPot2.ogg"), Asset("path:Audio/Kenney/metalPot3.ogg")])), (name: "pitch", value: Number(1.25)), (name: "points", value: Number(120))])]))'
+set 'Cleaner Tin' --tag 'Can'
+prefab 'Cleaner Tin' --path 'Prefabs/Cleaner Tin.uprefab'
+set 'Cleaner Tin' --delete
+place 'Models/leather_cleaner_can/leather_cleaner_can_1k.gltf' --name 'Polish Can' --at 0,0,0 --component 'RigidBody((mass: 0.09, angular_damping: 0.25, linear_damping: 0.02, interpolate: true))' --component 'Collider((shape: Cylinder, fit_to_mesh: false, center: (0, 0.085, 0), radius: 0.035, height: 0.17, material: "path:Physics/Can.uphysmat"))' --component 'AudioSource((play_on_start: false, spatial: true, min_distance: 5, max_distance: 45, volume: 1))' --component 'Scripts((slots: [(script: "path:Scripts/Can.luau", enabled: true, fields: [(name: "clanks", value: List([Asset("path:Audio/Kenney/metalPot1.ogg"), Asset("path:Audio/Kenney/metalPot2.ogg"), Asset("path:Audio/Kenney/metalPot3.ogg")])), (name: "pitch", value: Number(1.4)), (name: "points", value: Number(150))])]))'
+set 'Polish Can' --tag 'Can'
+prefab 'Polish Can' --path 'Prefabs/Polish Can.uprefab'
+set 'Polish Can' --delete
+place 'Models/oil_tin/oil_tin_1k.gltf' --name 'Oil Tin' --at 0,0,0 --component 'RigidBody((mass: 0.45, angular_damping: 0.25, linear_damping: 0.02, interpolate: true))' --component 'Collider((shape: Box, fit_to_mesh: false, center: (-0.009, 0.1, -0.001), size: (0.112, 0.2, 0.15), material: "path:Physics/Can.uphysmat"))' --component 'AudioSource((play_on_start: false, spatial: true, min_distance: 5, max_distance: 45, volume: 1))' --component 'Scripts((slots: [(script: "path:Scripts/Can.luau", enabled: true, fields: [(name: "clanks", value: List([Asset("path:Audio/Kenney/metalPot1.ogg"), Asset("path:Audio/Kenney/metalPot2.ogg"), Asset("path:Audio/Kenney/metalPot3.ogg")])), (name: "pitch", value: Number(0.75)), (name: "points", value: Number(200))])]))'
+set 'Oil Tin' --tag 'Can'
+prefab 'Oil Tin' --path 'Prefabs/Oil Tin.uprefab'
+set 'Oil Tin' --delete
+place 'Models/baseball_01/baseball_01_1k.gltf' --name 'Baseball' --at 0,0,0 --component 'RigidBody((mass: 0.3, angular_damping: 0.4, linear_damping: 0.03, continuous: true, interpolate: true))' --component 'Collider((shape: Sphere, fit_to_mesh: false, radius: 0.0375, material: "path:Physics/Ball.uphysmat"))' --component 'AudioSource((play_on_start: false, spatial: true, min_distance: 4, max_distance: 40, volume: 1))' --component 'TrailRenderer((time: 0.18, min_vertex_distance: 0.05, width: 0.035, color: (keys: [(time: 0.0, color: (r: 1.0, g: 0.97, b: 0.9), opacity: 0.22), (time: 1.0, color: (r: 1.0, g: 0.97, b: 0.9), opacity: 0.0)])))' --component 'Scripts((slots: [(script: "path:Scripts/Ball.luau", enabled: true, fields: [(name: "wood_hits", value: List([Asset("path:Audio/Kenney/chop.ogg"), Asset("path:Audio/Kenney/bookPlace1.ogg"), Asset("path:Audio/Kenney/bookPlace2.ogg")])), (name: "grass_hits", value: List([Asset("path:Audio/Kenney/dropLeather.ogg"), Asset("path:Audio/Kenney/cloth1.ogg")]))])]))'
+prefab 'Baseball' --path 'Prefabs/Baseball.uprefab'
+set 'Baseball' --delete
+set 'Cube' --delete
+set 'Ground' --at 0,0,-10 --component 'MeshRenderer((mesh: "builtin:plane", material: "path:Materials/Grass.umat", cast_shadows: false))' --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, -0.05, 0), size: (10, 0.1, 10), material: "path:Physics/Lawn.uphysmat"))' --tag 'Lawn' --static 'Batching'
+set 'Ground' --scale 8,1,8
+spawn 'Shelf'
+place 'Models/wooden_crate_01/wooden_crate_01_1k.gltf' --name 'Crate Left 1' --at -0.66,0,-3.5 --parent 'Shelf' --rotation 0,92,0 --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0.17, 0.009), size: (0.825, 0.343, 0.408), material: "path:Physics/Wood.uphysmat"))'
+place 'Models/wooden_crate_01/wooden_crate_01_1k.gltf' --name 'Crate Left 2' --at -0.645,0.342,-3.48 --parent 'Shelf' --rotation 0,87,0 --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0.17, 0.009), size: (0.825, 0.343, 0.408), material: "path:Physics/Wood.uphysmat"))'
+place 'Models/wooden_crate_01/wooden_crate_01_1k.gltf' --name 'Crate Right 1' --at 0.66,0,-3.5 --parent 'Shelf' --rotation 0,88,0 --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0.17, 0.009), size: (0.825, 0.343, 0.408), material: "path:Physics/Wood.uphysmat"))'
+place 'Models/wooden_crate_01/wooden_crate_01_1k.gltf' --name 'Crate Right 2' --at 0.675,0.342,-3.48 --parent 'Shelf' --rotation 0,94,0 --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0.17, 0.009), size: (0.825, 0.343, 0.408), material: "path:Physics/Wood.uphysmat"))'
+spawn 'Plank' --parent 'Shelf' --at 0,0.709,-3.5 --scale 2.05,0.05,0.34 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/Shelf.umat"))' --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0, 0), size: (1, 1, 1), material: "path:Physics/Wood.uphysmat"))'
+place 'Models/wooden_picnic_table/wooden_picnic_table_1k.gltf' --name 'Picnic Table' --at 0.7,0,-7.6 --rotation 0,96,0 --component 'Collider((shape: Box, fit_to_mesh: false, center: (-0.005, 0.722, -0.004), size: (1.246, 0.048, 2.922), material: "path:Physics/Wood.uphysmat"))'
+spawn 'Bench Front' --parent 'Picnic Table' --component 'Collider((shape: Box, fit_to_mesh: false, center: (0.8, 0.43, 0), size: (0.32, 0.05, 2.9), material: "path:Physics/Wood.uphysmat"))'
+spawn 'Bench Back' --parent 'Picnic Table' --component 'Collider((shape: Box, fit_to_mesh: false, center: (-0.8, 0.43, 0), size: (0.32, 0.05, 2.9), material: "path:Physics/Wood.uphysmat"))'
+spawn 'Legs' --parent 'Picnic Table' --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0.35, 0), size: (0.25, 0.7, 2.4), material: "path:Physics/Wood.uphysmat"))'
+spawn 'Spots'
+spawn 'Shelf Spot' --parent 'Spots' --at 0,0.734,-3.5
+spawn 'Table Spot' --parent 'Spots' --at 0.7,0.746,-7.6 --rotation 0,6,0
+spawn 'Tray' --at 0,0.751,-3.5 --scale 0.56,0.03,0.3 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --component 'RigidBody((body_type: Kinematic, interpolate: true))' --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0, 0), size: (1, 1, 1), material: "path:Physics/Wood.uphysmat"))' --component 'Scripts((slots: [(script: "path:Scripts/Slider.luau", enabled: true, fields: [(name: "travel", value: Number(0.62)), (name: "period", value: Number(3.6))])]))'
+spawn 'Tray Spot' --parent 'Tray' --at 0,0.5,0
+spawn 'Fence 1' --at -15,0.9,-11 --scale 10,1.8,0.06 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0, 0), size: (1, 1, 1), material: "path:Physics/Wood.uphysmat"))' --static 'Batching'
+spawn 'Fence Rail 1' --at -15,1.55,-10.94 --scale 10,0.09,0.05 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --static 'Batching'
+spawn 'Fence Rail Low 1' --at -15,0.3,-10.94 --scale 10,0.09,0.05 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --static 'Batching'
+spawn 'Fence 2' --at -5,0.9,-11 --scale 10,1.8,0.06 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0, 0), size: (1, 1, 1), material: "path:Physics/Wood.uphysmat"))' --static 'Batching'
+spawn 'Fence Rail 2' --at -5,1.55,-10.94 --scale 10,0.09,0.05 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --static 'Batching'
+spawn 'Fence Rail Low 2' --at -5,0.3,-10.94 --scale 10,0.09,0.05 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --static 'Batching'
+spawn 'Fence 3' --at 5,0.9,-11 --scale 10,1.8,0.06 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0, 0), size: (1, 1, 1), material: "path:Physics/Wood.uphysmat"))' --static 'Batching'
+spawn 'Fence Rail 3' --at 5,1.55,-10.94 --scale 10,0.09,0.05 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --static 'Batching'
+spawn 'Fence Rail Low 3' --at 5,0.3,-10.94 --scale 10,0.09,0.05 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --static 'Batching'
+spawn 'Fence 4' --at 15,0.9,-11 --scale 10,1.8,0.06 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0, 0), size: (1, 1, 1), material: "path:Physics/Wood.uphysmat"))' --static 'Batching'
+spawn 'Fence Rail 4' --at 15,1.55,-10.94 --scale 10,0.09,0.05 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --static 'Batching'
+spawn 'Fence Rail Low 4' --at 15,0.3,-10.94 --scale 10,0.09,0.05 --component 'MeshRenderer((mesh: "builtin:cube", material: "path:Materials/FencePlanks.umat"))' --static 'Batching'
+spawn 'Garden'
+place 'Models/garden_gnome/garden_gnome_1k.gltf' --name 'Gnome' --at 2.05,0,-3.5 --parent 'Garden' --rotation 0,28,0 --component 'Collider((shape: Box, fit_to_mesh: false, center: (-0.015, 0.3, 0.007), size: (0.24, 0.6, 0.2), material: "path:Physics/Wood.uphysmat"))'
+place 'Models/planter_box_01/planter_box_01_1k.gltf' --name 'Planter' --at -2.9,0,-4.6 --parent 'Garden' --rotation 0,78,0 --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0.213, 0), size: (0.913, 0.425, 0.414), material: "path:Physics/Wood.uphysmat"))'
+place 'Models/shrub_03/shrub_03_1k.gltf' --name 'Planter Flowers' --at -2.9,0.38,-4.6 --parent 'Garden' --rotation 0,78,0 --scale 1.1,1.1,1.1
+place 'Models/watering_can_metal_01/watering_can_metal_01_1k.gltf' --name 'Watering Can' --at -2.35,0,-3.3 --parent 'Garden' --rotation 0,130,0 --component 'Collider((shape: Box, fit_to_mesh: false, center: (0, 0.097, 0.051), size: (0.19, 0.197, 0.45), material: "path:Physics/Wood.uphysmat"))'
+place 'Models/wooden_bucket_01/wooden_bucket_01_1k.gltf' --name 'Bucket' --at 2.7,0,-6.3 --parent 'Garden' --rotation 0,-20,0 --component 'Collider((shape: Cylinder, fit_to_mesh: false, center: (0, 0.175, 0), radius: 0.172, height: 0.349, material: "path:Physics/Wood.uphysmat"))'
+place 'Models/old_tyre/old_tyre_1k.gltf' --name 'Old Tyre' --at -3.4,0.082,-7.4 --parent 'Garden' --rotation 90,0,18 --component 'Collider((shape: Cylinder, fit_to_mesh: false, center: (0, 0, 0), radius: 0.3, height: 0.165, material: "path:Physics/Lawn.uphysmat"))'
+place 'Models/tree_stump_01/tree_stump_01_1k.gltf' --name 'Stump' --at 3.9,0.17,-8.6 --parent 'Garden' --rotation 0,40,0
+place 'Models/wooden_crate_01/wooden_crate_01_1k.gltf' --name 'Spare Crate' --at -2.2,0,-9.3 --parent 'Garden' --rotation 0,15,0
+place 'Models/shrub_02/shrub_02_1k.gltf' --name 'Shrub 1' --at -7.5,0,-10.6 --parent 'Garden' --rotation 0,10,0 --scale 1.3,1.3,1.3
+place 'Models/shrub_02/shrub_02_1k.gltf' --name 'Shrub 2' --at -4.6,0,-10.8 --parent 'Garden' --rotation 0,80,0 --scale 1.1,1.1,1.1
+place 'Models/shrub_02/shrub_02_1k.gltf' --name 'Shrub 3' --at 4.8,0,-10.7 --parent 'Garden' --rotation 0,200,0 --scale 1.25,1.25,1.25
+place 'Models/shrub_02/shrub_02_1k.gltf' --name 'Shrub 4' --at 8.2,0,-10.5 --parent 'Garden' --rotation 0,140,0 --scale 1.35,1.35,1.35
+place 'Models/shrub_02/shrub_02_1k.gltf' --name 'Shrub 5' --at 0.3,0,-10.9 --parent 'Garden' --rotation 0,300,0 --scale 0.9,0.9,0.9
+spawn 'Tufts' --parent 'Garden'
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 0' --at -2.11401,0,-9.0971 --parent 'Garden/Tufts' --rotation 0,26.0771,0 --scale 1.29056,1.29056,1.29056
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 1' --at -5.30401,0,-5.78085 --parent 'Garden/Tufts' --rotation 0,156.112,0 --scale 0.922497,0.922497,0.922497
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 2' --at -5.16173,0,-9.65637 --parent 'Garden/Tufts' --rotation 0,297.667,0 --scale 1.15471,1.15471,1.15471
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 3' --at -4.51438,0,-8.42388 --parent 'Garden/Tufts' --rotation 0,341.175,0 --scale 1.27646,1.27646,1.27646
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 4' --at 5.71506,0,-10.0668 --parent 'Garden/Tufts' --rotation 0,104.259,0 --scale 1.41508,1.41508,1.41508
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 5' --at -4.26894,0,-9.40453 --parent 'Garden/Tufts' --rotation 0,293.805,0 --scale 1.08509,1.08509,1.08509
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 6' --at -3.83128,0,-5.09112 --parent 'Garden/Tufts' --rotation 0,134.063,0 --scale 1.28335,1.28335,1.28335
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 7' --at 0.572934,0,-9.91606 --parent 'Garden/Tufts' --rotation 0,74.1451,0 --scale 0.935761,0.935761,0.935761
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 8' --at 2.1648,0,-6.52339 --parent 'Garden/Tufts' --rotation 0,210.802,0 --scale 1.08849,1.08849,1.08849
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 9' --at 3.53255,0,-3.99935 --parent 'Garden/Tufts' --rotation 0,206.793,0 --scale 1.04646,1.04646,1.04646
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 10' --at 2.75334,0,-7.82218 --parent 'Garden/Tufts' --rotation 0,42.5037,0 --scale 1.4881,1.4881,1.4881
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 11' --at -4.17619,0,-5.95264 --parent 'Garden/Tufts' --rotation 0,240.558,0 --scale 0.923524,0.923524,0.923524
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 12' --at 3.17485,0,-5.17086 --parent 'Garden/Tufts' --rotation 0,112.949,0 --scale 1.42529,1.42529,1.42529
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 13' --at 2.34354,0,-4.97236 --parent 'Garden/Tufts' --rotation 0,164.234,0 --scale 1.24794,1.24794,1.24794
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 14' --at 4.07961,0,-1.71447 --parent 'Garden/Tufts' --rotation 0,239.095,0 --scale 1.18446,1.18446,1.18446
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 15' --at -5.27197,0,-3.97612 --parent 'Garden/Tufts' --rotation 0,357.515,0 --scale 1.28828,1.28828,1.28828
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 16' --at 3.8631,0,-7.85326 --parent 'Garden/Tufts' --rotation 0,240.715,0 --scale 1.13147,1.13147,1.13147
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 17' --at -5.72924,0,-6.20623 --parent 'Garden/Tufts' --rotation 0,42.1545,0 --scale 1.00083,1.00083,1.00083
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 18' --at -5.29255,0,-3.35543 --parent 'Garden/Tufts' --rotation 0,89.1413,0 --scale 0.977604,0.977604,0.977604
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 19' --at -5.03302,0,-6.32256 --parent 'Garden/Tufts' --rotation 0,318.018,0 --scale 1.22966,1.22966,1.22966
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 20' --at 3.83136,0,-2.46494 --parent 'Garden/Tufts' --rotation 0,149.507,0 --scale 1.06705,1.06705,1.06705
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 21' --at 5.49277,0,-9.09644 --parent 'Garden/Tufts' --rotation 0,83.5045,0 --scale 1.00573,1.00573,1.00573
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 22' --at -3.19997,0,-5.98985 --parent 'Garden/Tufts' --rotation 0,94.5888,0 --scale 1.25347,1.25347,1.25347
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 23' --at -5.95088,0,-6.6038 --parent 'Garden/Tufts' --rotation 0,203.883,0 --scale 1.12155,1.12155,1.12155
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 24' --at 5.43718,0,-4.07841 --parent 'Garden/Tufts' --rotation 0,222.333,0 --scale 1.20929,1.20929,1.20929
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 25' --at 2.1144,0,-9.99787 --parent 'Garden/Tufts' --rotation 0,280.789,0 --scale 1.43972,1.43972,1.43972
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 26' --at 4.49416,0,-3.07978 --parent 'Garden/Tufts' --rotation 0,143.632,0 --scale 1.13543,1.13543,1.13543
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 27' --at -4.75755,0,-4.60111 --parent 'Garden/Tufts' --rotation 0,24.2451,0 --scale 0.937349,0.937349,0.937349
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 28' --at -3.49484,0,-8.99058 --parent 'Garden/Tufts' --rotation 0,18.9272,0 --scale 1.10403,1.10403,1.10403
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 29' --at -5.9972,0,-9.09324 --parent 'Garden/Tufts' --rotation 0,130.9,0 --scale 0.960879,0.960879,0.960879
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 30' --at -5.69399,0,-2.36871 --parent 'Garden/Tufts' --rotation 0,53.4782,0 --scale 1.26844,1.26844,1.26844
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 31' --at -2.97291,0,-7.26928 --parent 'Garden/Tufts' --rotation 0,44.2232,0 --scale 1.1185,1.1185,1.1185
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 32' --at 4.18724,0,-1.26414 --parent 'Garden/Tufts' --rotation 0,174.18,0 --scale 1.17959,1.17959,1.17959
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 33' --at -4.96938,0,-9.54966 --parent 'Garden/Tufts' --rotation 0,95.3125,0 --scale 1.10558,1.10558,1.10558
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 34' --at 3.94626,0,-8.99862 --parent 'Garden/Tufts' --rotation 0,342.355,0 --scale 0.913857,0.913857,0.913857
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 35' --at 0.339089,0,-9.1366 --parent 'Garden/Tufts' --rotation 0,9.7353,0 --scale 1.2259,1.2259,1.2259
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 36' --at 0.337313,0,-1.39994 --parent 'Garden/Tufts' --rotation 0,250.631,0 --scale 1.418,1.418,1.418
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 37' --at -2.86662,0,-7.08969 --parent 'Garden/Tufts' --rotation 0,277.898,0 --scale 1.00023,1.00023,1.00023
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 38' --at -2.04402,0,-8.42571 --parent 'Garden/Tufts' --rotation 0,354.573,0 --scale 1.38691,1.38691,1.38691
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 39' --at 4.23155,0,-3.00347 --parent 'Garden/Tufts' --rotation 0,266.354,0 --scale 1.391,1.391,1.391
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 40' --at -3.27913,0,-5.68596 --parent 'Garden/Tufts' --rotation 0,10.4329,0 --scale 1.11334,1.11334,1.11334
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 41' --at -5.66476,0,-7.90141 --parent 'Garden/Tufts' --rotation 0,249.308,0 --scale 1.0555,1.0555,1.0555
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 42' --at 5.47818,0,-6.34078 --parent 'Garden/Tufts' --rotation 0,355.694,0 --scale 1.46221,1.46221,1.46221
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 43' --at 5.46001,0,-7.10889 --parent 'Garden/Tufts' --rotation 0,81.6645,0 --scale 1.03228,1.03228,1.03228
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 44' --at -3.63953,0,-8.59933 --parent 'Garden/Tufts' --rotation 0,324.111,0 --scale 1.27444,1.27444,1.27444
+place 'Models/grass_medium_02/grass_medium_02_1k.gltf' --name 'Tuft 45' --at 4.08523,0,-6.0409 --parent 'Garden/Tufts' --rotation 0,287.872,0 --scale 1.29179,1.29179,1.29179
+scene --lighting '(sky: Hdri, hdri: "path:Skies/garden_nook_1k.hdr", hdri_rotation: -69, hdri_exposure: 0.0, ambient: Sky, ambient_intensity: 1.0, reflection_intensity: 1.0, fog: false)'
+set 'Directional Light' --at 0,6,0 --rotation -25.8,75,0 --component 'Light((kind: Directional, color: (r: 1.0, g: 0.83, b: 0.62), intensity: 2.6, shadows: Pcss, light_size: 1.2, shadow_strength: 1.0, shadow_bias: 0.03, shadow_normal_bias: 0.3, contact_shadows: true, contact_shadow_length: 0.25))'
+set 'Directional Light' --name 'Sun'
+spawn 'Aim Arc' --component 'LineRenderer((world_space: true, width: 0.011, cast_shadows: false, width_curve: (keys: [(time: 0.0, value: 1.0), (time: 1.0, value: 0.7)], smooth: false), color: (keys: [(time: 0.0, color: (r: 1.0, g: 0.96, b: 0.88), opacity: 0.0), (time: 0.3, color: (r: 1.0, g: 0.96, b: 0.88), opacity: 0.38), (time: 1.0, color: (r: 1.0, g: 0.96, b: 0.88), opacity: 0.0)])))'
+set 'Main Camera' --at 0,1.36,0.45 --rotation -8,0,0 --component 'Camera((field_of_view: 34, near: 0.05, far: 300, anti_aliasing: Taa))' --component 'Scripts((slots: [(script: "path:Scripts/Thrower.luau", enabled: true, fields: [(name: "ball", value: Asset("path:Prefabs/Baseball.uprefab")), (name: "whoosh", value: Asset("path:Audio/Synths/Whoosh.usynth")), (name: "arc", value: Entity(Some("entity:Aim Arc")))])]))'
+spawn 'Game' --component 'Scripts((slots: [(script: "path:Scripts/Game.luau", enabled: true, fields: [(name: "tin", value: Asset("path:Prefabs/Tin Can.uprefab")), (name: "cleaner", value: Asset("path:Prefabs/Cleaner Tin.uprefab")), (name: "polish", value: Asset("path:Prefabs/Polish Can.uprefab")), (name: "oil", value: Asset("path:Prefabs/Oil Tin.uprefab")), (name: "volume", value: Entity(Some("entity:Post Process Volume"))), (name: "tray", value: Entity(Some("entity:Tray"))), (name: "sfx_stack", value: Asset("path:Audio/Kenney/confirmation_002.ogg")), (name: "sfx_round", value: Asset("path:Audio/Kenney/maximize_006.ogg")), (name: "sfx_star", value: Asset("path:Audio/Kenney/pluck_002.ogg")), (name: "sfx_best", value: Asset("path:Audio/Kenney/confirmation_004.ogg")), (name: "sfx_start", value: Asset("path:Audio/Kenney/select_003.ogg")), (name: "sfx_miss", value: Asset("path:Audio/Kenney/drop_002.ogg")), (name: "sfx_tick", value: Asset("path:Audio/Kenney/tick_002.ogg"))])]))'
+spawn 'Pause Menu' --component 'Scripts((slots: [(script: "path:Scripts/PauseMenu.luau", enabled: true, fields: [])]))'
+spawn 'Ambience' --component 'AudioSource((clip: "path:Audio/Synths/Garden.usynth", play_on_start: true, looping: true, spatial: false, volume: 0.55))'

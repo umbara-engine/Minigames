@@ -1,0 +1,13 @@
+// The ball dropping into the cup: a quick rattle, then a deep plunk.
+Synth(
+    nodes: [
+        ("rattle", Envelope(attack: 0.001, decay: 0.03, sustain: 0, release: 0.01, trigger: "start")),
+        ("rate", Osc(wave: Square, freq: 26)),
+        ("ticks", Math("rattle + step(0.06, time) * (1 - step(0.09, time)) * 0.7 + step(0.13, time) * (1 - step(0.15, time)) * 0.5")),
+        ("plunk_env", Envelope(attack: 0.002, decay: 0.35, sustain: 0, release: 0.05, gate: "step(0.17, time)")),
+        ("plunk", Osc(wave: Sine, freq: "140 + 160 * plunk_env")),
+        ("tick", Osc(wave: Triangle, freq: 1900)),
+    ],
+    output: "tick * ticks * 0.25 + plunk * plunk_env * 0.8",
+    length: 0.6,
+)

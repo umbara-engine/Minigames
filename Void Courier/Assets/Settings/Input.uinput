@@ -1,0 +1,160 @@
+(
+  maps: [
+    (
+      name: "Gameplay",
+      enabled: true,
+      actions: [
+        (
+          name: "Move",
+          kind: Vector2,
+          interaction: Press,
+          bindings: [
+            (
+              source: Vector(
+                up: "<Keyboard>/w",
+                down: "<Keyboard>/s",
+                left: "<Keyboard>/a",
+                right: "<Keyboard>/d",
+              ),
+              processors: [
+                Normalize,
+              ],
+              scheme: "Keyboard&Mouse",
+            ),
+            (
+              source: Vector(
+                up: "<Keyboard>/upArrow",
+                down: "<Keyboard>/downArrow",
+                left: "<Keyboard>/leftArrow",
+                right: "<Keyboard>/rightArrow",
+              ),
+              processors: [
+                Normalize,
+              ],
+              scheme: "Keyboard&Mouse",
+            ),
+            (
+              source: Control("<Gamepad>/leftStick"),
+              processors: [],
+              scheme: "Gamepad",
+            ),
+            (
+              source: Control("<Gamepad>/dpad"),
+              scheme: "Gamepad",
+            ),
+          ],
+        ),
+        (
+          name: "Boost",
+          kind: Button,
+          interaction: Press,
+          bindings: [
+            (
+              source: Control("<Keyboard>/space"),
+              scheme: "Keyboard&Mouse",
+            ),
+            (
+              source: Control("<Gamepad>/buttonSouth"),
+              scheme: "Gamepad",
+            ),
+            (
+              source: Control("<Gamepad>/rightTrigger"),
+              scheme: "Gamepad",
+            ),
+          ],
+        ),
+        (
+          name: "Dash",
+          kind: Button,
+          interaction: Press,
+          bindings: [
+            (
+              source: Control("<Keyboard>/leftShift"),
+              scheme: "Keyboard&Mouse",
+            ),
+            (
+              source: Control("<Gamepad>/buttonWest"),
+              scheme: "Gamepad",
+            ),
+            (
+              source: Control("<Gamepad>/leftShoulder"),
+              scheme: "Gamepad",
+            ),
+            (
+              source: Control("<Gamepad>/rightShoulder"),
+              scheme: "Gamepad",
+            ),
+          ],
+        ),
+      ],
+    ),
+    (
+      name: "UI",
+      enabled: true,
+      actions: [
+        (
+          name: "Navigate",
+          kind: Vector2,
+          interaction: Press,
+          bindings: [
+            (
+              source: Vector(
+                up: "<Keyboard>/upArrow",
+                down: "<Keyboard>/downArrow",
+                left: "<Keyboard>/leftArrow",
+                right: "<Keyboard>/rightArrow",
+              ),
+              processors: [
+                Normalize,
+              ],
+              scheme: "Keyboard&Mouse",
+            ),
+            (
+              source: Control("<Gamepad>/dpad"),
+              scheme: "Gamepad",
+            ),
+            (
+              source: Control("<Gamepad>/leftStick"),
+              processors: [],
+              scheme: "Gamepad",
+            ),
+          ],
+        ),
+        (
+          name: "Submit",
+          kind: Button,
+          interaction: Press,
+          bindings: [
+            (
+              source: Control("<Keyboard>/enter"),
+              scheme: "Keyboard&Mouse",
+            ),
+            (
+              source: Control("<Keyboard>/space"),
+              scheme: "Keyboard&Mouse",
+            ),
+            (
+              source: Control("<Gamepad>/buttonSouth"),
+              scheme: "Gamepad",
+            ),
+          ],
+        ),
+        (
+          name: "Cancel",
+          kind: Button,
+          interaction: Press,
+          bindings: [
+            (
+              source: Control("<Keyboard>/escape"),
+              scheme: "Keyboard&Mouse",
+            ),
+            (
+              source: Control("<Gamepad>/buttonEast"),
+              scheme: "Gamepad",
+            ),
+          ],
+        ),
+      ],
+    ),
+  ],
+)

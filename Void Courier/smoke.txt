@@ -1,0 +1,9 @@
+# umbara-cli smoke .: the game checked, then half a minute flown on autopilot (F9).
+check
+run Main --seconds 30 --input "space@1;f9@2"
+expect run started
+expect autopilot on
+expect parcel +
+expect t 29s
+never warning:
+never crashed at

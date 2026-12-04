@@ -1,0 +1,15 @@
+// The putter meeting the ball: a woody "tock", a click on top and a short low knock.
+// `power` (0 to 1) makes a harder shot louder and a little brighter.
+Synth(
+    params: [(name: "power", value: 0.5, min: 0, max: 1, smooth: 0)],
+    nodes: [
+        ("hit", Envelope(attack: 0.001, decay: 0.09, sustain: 0, release: 0.01, trigger: "start")),
+        ("click", Envelope(attack: 0.0005, decay: 0.012, sustain: 0, release: 0.005, trigger: "start")),
+        ("body", Osc(wave: Sine, freq: "520 + 380 * hit")),
+        ("knock", Osc(wave: Triangle, freq: "180 + 90 * hit")),
+        ("air", Noise(color: White)),
+        ("snap", Filter(input: "air", mode: BandPass, cutoff: "2600 + 2400 * power", resonance: 0.3)),
+    ],
+    output: "(body * hit * 0.5 + knock * hit * 0.35 + snap * click * 0.9) * (0.45 + 0.55 * power)",
+    length: 0.18,
+)

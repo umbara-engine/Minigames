@@ -1,0 +1,16 @@
+(
+    surface: Opaque,
+    cutoff: 0.5,
+    double_sided: true,
+    back_faces: Same,
+    tiling: (1, 1),
+    offset: (0, 0),
+    properties: {
+        "base_color": Color((1, 1, 1, 1)),
+        "base_map": Texture("6df8b4416cf14aa8b9401f04b73c3483#t1"),
+        "normal_map": Texture("6df8b4416cf14aa8b9401f04b73c3483#t0"),
+        "normal_scale": Float(1.0),
+        "metallic": Float(0.0),
+        "smoothness": Float(0.12),
+    },
+)

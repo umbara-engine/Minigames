@@ -1,0 +1,9 @@
+# umbara-cli smoke .: the game checked, then the first hole played headless.
+check
+# Started from the title, a putt (Space held half a second) rolls the ball on to its next stroke.
+run Main --seconds 12 --input "space@1;space@5-5.5"
+expect hole 1 "Warm-Up Lane" par 2
+expect ready: stroke 1 of hole 1
+expect putt 1: power 0.50
+expect ready: stroke 2 of hole 1
+never warning:

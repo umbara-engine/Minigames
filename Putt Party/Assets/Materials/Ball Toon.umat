@@ -1,0 +1,16 @@
+(
+    shader: "builtin:toon",
+    properties: {
+        "base_map": Texture("034e39d58bea45b490b0b25ec87dd456"),
+        "bands": Float(3.0),
+        "softness": Float(0.08),
+        "shadow_color": Color((0.7, 0.6, 0.9, 1.0)),
+        "specular": Float(0.7),
+        "glossiness": Float(90.0),
+        "rim": Float(0.45),
+        "rim_width": Float(0.4),
+        "rim_color": Color((1.0, 1.0, 1.0, 1.0)),
+        "outline": Float(0.35),
+        "outline_color": Color((0.35, 0.08, 0.1, 1.0)),
+    },
+)

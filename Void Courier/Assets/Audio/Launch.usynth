@@ -1,0 +1,15 @@
+// Launch: a chord swelling up an octave as the drive lights.
+Synth(
+    nodes: [
+        ("env", Envelope(attack: 0.02, decay: 1.1, sustain: 0, release: 0.1, trigger: "start")),
+        ("rise", Math("2 ^ min(time / 0.7, 1)")),
+        ("a", Osc(wave: Saw, freq: "220 * rise")),
+        ("b", Osc(wave: Saw, freq: "277.18 * rise * 1.004")),
+        ("c", Osc(wave: Saw, freq: "329.63 * rise * 0.996")),
+        ("chord", Filter(input: "a + b + c", mode: LowPass, cutoff: "500 + 3500 * min(time / 0.6, 1)", resonance: 0.4)),
+        ("n", Noise(color: Pink)),
+        ("rush", Filter(input: "n", mode: BandPass, cutoff: "300 + 3000 * min(time, 1)", resonance: 0.5)),
+    ],
+    output: "(chord * 0.12 + rush * 0.4) * env",
+    length: 1.3,
+)
