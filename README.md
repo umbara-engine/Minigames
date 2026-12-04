@@ -25,6 +25,11 @@ the command line, `umbara-cli build "<game folder>"` builds it as its Build Sett
 folder is a project of its own; `Library/` (caches made on each machine), `Builds/` and
 `Screenshots/` aren't in the repository.
 
+Or take a game's package from the
+[releases](https://github.com/umbara-engine/Minigames/releases) and import it into a new
+project (*Assets → Import Package…*, or a double-click on the `.umbarapkg`): the project
+becomes that game, with its scene, settings, layers and Build Settings.
+
 ## How they were made
 
 Each scene is built from scratch by the scripts in its `Source/` folder through `umbara-cli`, so
